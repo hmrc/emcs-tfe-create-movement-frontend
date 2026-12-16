@@ -38,7 +38,7 @@ class NRSBrokerHttpParserSpec extends SpecBase with NRSBrokerHttpParser with NRS
 
       "when the response body is not JSON" in {
 
-        val errorMessage = "Unexpected character ('<' (code 60)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: (String)\"<Error>wow</Error>\"; line: 1, column: 2]"
+        val errorMessage = "Unexpected character ('<' (code 60)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]"
 
         NRSBrokerReads.read("", "", HttpResponse(Status.ACCEPTED, body = "<Error>wow</Error>")) mustBe Left(NRSBrokerJsonParsingError(Seq(JsonValidationError(errorMessage))))
       }
